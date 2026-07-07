@@ -7,8 +7,9 @@
     <title>Daahir — Software Engineering Student</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link
-        href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap"
         rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.1/aos.css">
     <style>
         :root {
             --bg: #f6f8fc;
@@ -40,9 +41,14 @@
         }
 
         body {
-            background: linear-gradient(180deg, #f8f9fd 0%, #eef1fb 55%, #f6f8fc 100%);
+            background-color: #f6f8fc;
+            background-image:
+                radial-gradient(circle, rgba(15, 23, 42, 0.05) 1px, transparent 1px),
+                linear-gradient(180deg, #f8f9fd 0%, #eef1fb 55%, #f6f8fc 100%);
+            background-size: 24px 24px, 100% 100%;
+            background-attachment: fixed;
             color: var(--text-hi);
-            font-family: 'Inter', sans-serif;
+            font-family: 'Poppins', sans-serif;
             line-height: 1.6;
             min-height: 100vh;
         }
@@ -51,7 +57,9 @@
         h2,
         h3,
         .display {
-            font-family: 'Space Grotesk', sans-serif;
+            font-family: 'Poppins', sans-serif;
+            letter-spacing: -0.01em;
+            font-weight: 600;
         }
 
         .mono {
@@ -82,6 +90,7 @@
         .page {
             padding: 130px 0 90px;
             min-height: 70vh;
+            scroll-margin-top: 70px;
         }
 
         .eyebrow {
@@ -128,6 +137,7 @@
             align-items: center;
             height: 60px;
             gap: 4px;
+            position: relative;
         }
 
         .nav-brand {
@@ -140,6 +150,16 @@
 
         .nav-brand b {
             color: var(--text-hi);
+        }
+
+        .brand-cursor {
+            display: inline-block;
+            width: 2px;
+            height: 13px;
+            background: var(--mode);
+            margin-left: 2px;
+            vertical-align: middle;
+            animation: blink 1s step-start infinite;
         }
 
         .nav-tabs {
@@ -158,6 +178,8 @@
             cursor: pointer;
             white-space: nowrap;
             transition: all .15s;
+            background: none;
+            border: none;
         }
 
         .nav-tab:hover {
@@ -171,6 +193,10 @@
             font-weight: 600;
         }
 
+        .nav-tab-admin {
+            display: none;
+        }
+
         .nav-lock {
             margin-left: auto;
             font-family: 'JetBrains Mono', monospace;
@@ -181,18 +207,91 @@
             background: var(--surface);
             color: var(--text-lo);
             cursor: pointer;
-            opacity: 0;
-            transition: opacity .2s, color .15s, border-color .15s;
+            transition: color .15s, border-color .15s;
             flex-shrink: 0;
-        }
-
-        .nav-inner:hover .nav-lock {
-            opacity: 1;
         }
 
         .nav-lock:hover {
             color: var(--mode);
             border-color: var(--mode);
+        }
+
+        .hamburger {
+            display: none;
+            margin-left: auto;
+            background: none;
+            border: none;
+            cursor: pointer;
+            width: 36px;
+            height: 36px;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+            flex-shrink: 0;
+        }
+
+        .hamburger span {
+            width: 20px;
+            height: 2px;
+            background: var(--text-hi);
+            border-radius: 2px;
+            transition: all .25s;
+        }
+
+        .hamburger.open span:nth-child(1) {
+            transform: translateY(7px) rotate(45deg);
+        }
+
+        .hamburger.open span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .hamburger.open span:nth-child(3) {
+            transform: translateY(-7px) rotate(-45deg);
+        }
+
+        @media(max-width:680px) {
+            .nav-tabs {
+                display: none;
+                position: absolute;
+                top: 60px;
+                left: 0;
+                right: 0;
+                flex-direction: column;
+                background: var(--surface);
+                border-bottom: 1px solid var(--line);
+                padding: 8px 22px 18px;
+                box-shadow: 0 20px 40px -24px rgba(15, 23, 42, 0.3);
+                gap: 2px;
+            }
+
+            .nav-tabs.open {
+                display: flex;
+            }
+
+            .nav-tab {
+                width: 100%;
+                padding: 12px 10px;
+                font-size: 14px;
+                text-align: left;
+            }
+
+            .nav-tab-admin {
+                display: block;
+                margin-top: 8px;
+                border: 1px solid var(--line);
+                border-radius: 8px;
+                color: var(--text-hi);
+            }
+
+            .nav-lock {
+                display: none;
+            }
+
+            .hamburger {
+                display: flex;
+            }
         }
 
         /* ---------- Home ---------- */
@@ -215,6 +314,20 @@
             padding: 4px;
             background: var(--grad);
             box-shadow: 0 30px 70px -28px rgba(90, 70, 220, 0.35);
+            animation: photoIn .9s cubic-bezier(.2, .8, .2, 1) both;
+            animation-delay: .15s;
+        }
+
+        @keyframes photoIn {
+            from {
+                opacity: 0;
+                transform: translateY(22px) scale(0.96);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
         }
 
         .home-photo-wrap {
@@ -229,6 +342,11 @@
             width: 100%;
             height: 100%;
             object-fit: cover;
+            transition: transform .6s cubic-bezier(.2, .8, .2, 1);
+        }
+
+        .home-photo-ring:hover .home-photo-wrap img {
+            transform: scale(1.06);
         }
 
         .home-tag {
@@ -242,6 +360,7 @@
             padding: 6px 12px;
             border-radius: 20px;
             backdrop-filter: blur(6px);
+            transition: opacity .3s;
         }
 
         .home-text h1 {
@@ -495,7 +614,7 @@
 
         .stat b {
             display: block;
-            font-family: 'Space Grotesk', sans-serif;
+            font-family: 'Poppins', sans-serif;
             font-size: 26px;
             background: var(--grad);
             -webkit-background-clip: text;
@@ -521,15 +640,33 @@
             background: var(--surface);
             border: 1px solid var(--line);
             border-radius: 14px;
-            padding: 26px;
-            transition: transform .18s, border-color .18s;
+            overflow: hidden;
+            transition: transform .3s ease, border-color .3s ease, box-shadow .3s ease;
             position: relative;
             box-shadow: 0 16px 40px -30px rgba(15, 23, 42, 0.15);
         }
 
         .proj-card:hover {
-            transform: translateY(-4px);
+            transform: translateY(-6px);
             border-color: var(--mode);
+            box-shadow: 0 30px 60px -26px rgba(47, 95, 224, 0.25);
+        }
+
+        .proj-image {
+            width: 100%;
+            aspect-ratio: 16/9;
+            object-fit: cover;
+            background: var(--surface-2);
+            display: block;
+            transition: transform .5s ease;
+        }
+
+        .proj-card:hover .proj-image {
+            transform: scale(1.07);
+        }
+
+        .proj-card-body {
+            padding: 22px 26px 26px;
         }
 
         .proj-file {
@@ -542,6 +679,11 @@
         .proj-card h4 {
             font-size: 18px;
             margin-bottom: 8px;
+            transition: color .2s;
+        }
+
+        .proj-card:hover h4 {
+            color: var(--mode);
         }
 
         .proj-card p {
@@ -601,13 +743,125 @@
             color: var(--mode);
         }
 
-        footer {
-            padding: 34px 0;
+        .site-footer {
+            position: relative;
+            padding: 50px 0 32px;
             text-align: center;
-            color: var(--text-lo);
-            font-size: 12.5px;
+            margin-top: 20px;
+        }
+
+        .site-footer::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 110px;
+            height: 3px;
+            border-radius: 3px;
+            background: var(--grad);
+        }
+
+        .footer-inner {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .footer-term {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: var(--ink);
+            color: #c7d0e0;
+            padding: 8px 14px;
+            border-radius: 20px;
             font-family: 'JetBrains Mono', monospace;
-            border-top: 1px solid var(--line);
+            font-size: 11.5px;
+        }
+
+        .footer-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: #ff5f56;
+            display: inline-block;
+        }
+
+        .footer-dot.y {
+            background: #ffbd2e;
+        }
+
+        .footer-dot.g {
+            background: #27c93f;
+        }
+
+        .footer-term-text {
+            margin-left: 6px;
+            color: #8b96ab;
+        }
+
+        .cursor-static {
+            color: #7db0ff;
+        }
+
+        .footer-brand {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 700;
+            font-size: 18px;
+        }
+
+        .footer-brand span {
+            display: block;
+            font-family: 'JetBrains Mono', monospace;
+            font-weight: 400;
+            font-size: 11.5px;
+            color: var(--text-lo);
+            margin-top: 4px;
+            letter-spacing: 0.04em;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            justify-content: center;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 12.5px;
+        }
+
+        .footer-links a {
+            color: var(--text-lo);
+            transition: color .15s;
+        }
+
+        .footer-links a:hover {
+            color: var(--mode);
+        }
+
+        .footer-badges {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .footer-badge {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 11px;
+            color: var(--mode);
+            background: var(--mode-dim);
+            border: 1px solid var(--line);
+            padding: 5px 12px;
+            border-radius: 20px;
+        }
+
+        .footer-copy {
+            color: var(--text-lo);
+            font-size: 11.5px;
+            font-family: 'JetBrains Mono', monospace;
+            opacity: 0.85;
         }
 
         /* ---------- Modals ---------- */
@@ -701,6 +955,20 @@
             display: none;
         }
 
+        @media(max-width:900px) {
+            .wrap {
+                padding: 0 22px;
+            }
+
+            .home-grid {
+                gap: 36px;
+            }
+
+            .about-grid {
+                gap: 32px;
+            }
+        }
+
         @media(max-width:600px) {
             .page {
                 padding: 96px 0 60px;
@@ -709,6 +977,56 @@
             .contact-box {
                 flex-direction: column;
                 align-items: flex-start;
+            }
+
+            .nav-brand {
+                margin-right: 12px;
+            }
+
+            .home-cta {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .home-cta a {
+                text-align: center;
+            }
+
+            .modes {
+                flex-direction: column;
+            }
+
+            .mode-btn {
+                width: 100%;
+                text-align: left;
+            }
+
+            .mode-panel {
+                padding: 24px;
+            }
+
+            .stat-row {
+                gap: 18px;
+            }
+
+            .footer-links {
+                gap: 14px;
+            }
+        }
+
+        @media(max-width:420px) {
+            .home-photo-ring {
+                max-width: 260px;
+                margin: 0 auto;
+            }
+
+            .terminal {
+                margin-top: 36px;
+            }
+
+            .term-body {
+                font-size: 12.5px;
+                padding: 18px;
             }
         }
 
@@ -755,8 +1073,9 @@
 
         .admin-shell {
             display: none;
-            min-height: 100vh;
+            height: 100vh;
             flex-direction: column;
+            overflow: hidden;
         }
 
         .admin-shell.show {
@@ -799,7 +1118,7 @@
         }
 
         .admin-name {
-            font-family: 'Space Grotesk', sans-serif;
+            font-family: 'Poppins', sans-serif;
             font-weight: 600;
             font-size: 15px;
         }
@@ -832,6 +1151,7 @@
         .admin-body {
             display: flex;
             flex: 1;
+            min-height: 0;
         }
 
         .admin-aside {
@@ -840,6 +1160,7 @@
             background: var(--surface);
             border-right: 1px solid var(--line);
             padding: 20px 14px;
+            overflow: hidden;
         }
 
         .admin-aside-label {
@@ -882,6 +1203,7 @@
             padding: 36px;
             background: var(--bg);
             overflow-y: auto;
+            min-height: 0;
         }
 
         .admin-panel {
@@ -950,16 +1272,21 @@
             border-color: transparent;
         }
 
+        #adminProjList {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 16px;
+        }
+
+        .admin-panel[data-panel="projects"] {
+            max-width: 100%;
+        }
+
         .admin-proj-row {
             background: var(--surface);
             border: 1px solid var(--line);
             border-radius: 10px;
             padding: 16px;
-            margin-bottom: 12px;
-            display: flex;
-            justify-content: space-between;
-            align-items: flex-start;
-            gap: 12px;
         }
 
         .admin-proj-row .t {
@@ -973,6 +1300,43 @@
             margin-top: 3px;
         }
 
+        .admin-proj-top {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+
+        .admin-proj-thumb {
+            width: 100%;
+            height: 120px;
+            border-radius: 8px;
+            object-fit: cover;
+            background: var(--surface-2);
+            flex-shrink: 0;
+        }
+
+        .admin-proj-fields {
+            flex: 1;
+        }
+
+        .admin-proj-fields .field-box {
+            margin-bottom: 10px;
+            padding: 9px 12px;
+            font-size: 13.5px;
+        }
+
+        .admin-proj-fields .field-label {
+            margin-bottom: 4px;
+        }
+
+        .admin-proj-file {
+            display: block;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 12px;
+            margin-bottom: 10px;
+        }
+
         .admin-proj-del {
             font-family: 'JetBrains Mono', monospace;
             font-size: 12px;
@@ -982,6 +1346,7 @@
             border-radius: 7px;
             cursor: pointer;
             flex-shrink: 0;
+            display: inline-block;
         }
 
         .save-flag {
@@ -1025,32 +1390,35 @@
 
     <nav id="publicNav">
         <div class="nav-inner">
-            <div class="nav-brand">portfolio<b>.daahir</b></div>
-            <div class="nav-tabs">
+            <div class="nav-brand"><span style="color:var(--mode);">&lt;/&gt;</span> <b id="brandName"></b></div>
+            <div class="nav-tabs" id="navTabs">
                 <a class="nav-tab" href="#page-home">home</a>
-                <a class="nav-tab" href="#page-about">about.md</a>
-                <a class="nav-tab" href="#page-skills">skills.json</a>
-                <a class="nav-tab" href="#page-projects">projects/</a>
-                <a class="nav-tab" href="#page-contact">contact.sh</a>
+                <a class="nav-tab" href="#page-about">about</a>
+                <a class="nav-tab" href="#page-skills">skills</a>
+                <a class="nav-tab" href="#page-projects">projects</a>
+                <a class="nav-tab" href="#page-contact">contact</a>
+                <button class="nav-tab nav-tab-admin" id="mobileAdminBtn">Admin</button>
             </div>
             <button class="nav-lock" id="lockIcon">Admin</button>
+            <button class="hamburger" id="hamburgerBtn" aria-label="Menu">
+                <span></span><span></span><span></span>
+            </button>
         </div>
     </nav>
 
     <section class="page" id="page-home">
         <div class="wrap home-grid">
             <div class="home-text">
-                <div class="eyebrow">portfolio.daahir</div>
-                <h1 id="heroHeadline">Crafting modern web experiences,
- <span class="gradient-text">from design to development.
-                        </span></h1>
-                <p id="heroSub">Software engineering student, semester 4. I design the interface, build the backend, and
-                    ship the whole thing myself.</p>
-                <div class="home-cta">
+                <div class="eyebrow" data-aos="fade-down">portfolio.daahir</div>
+                <h1 id="heroHeadline" data-aos="fade-up" data-aos-delay="80">Building things end to end, <span
+                        class="gradient-text">from pixel to production.</span></h1>
+                <p id="heroSub" data-aos="fade-up" data-aos-delay="160">Software engineering student, semester 4. I
+                    design the interface, build the backend, and ship the whole thing myself.</p>
+                <div class="home-cta" data-aos="fade-up" data-aos-delay="240">
                     <a class="btn-solid" href="#page-projects">View projects</a>
                     <a class="btn-outline" href="#page-contact">Get in touch</a>
                 </div>
-                <div class="terminal">
+                <div class="terminal" data-aos="fade-up" data-aos-delay="320">
                     <div class="term-bar">
                         <div class="dot r"></div>
                         <div class="dot y"></div>
@@ -1071,18 +1439,21 @@
 
     <section class="page" id="page-about">
         <div class="wrap">
-            <div class="eyebrow">about.md</div>
+            <div class="eyebrow" data-aos="fade-down">about.md</div>
             <div class="about-grid">
-                <div>
+                <div data-aos="fade-right">
                     <h2 id="aboutTitle" style="font-size:28px;margin-bottom:16px;"></h2>
                     <p id="aboutBody" style="color:var(--text-lo);font-size:15.5px;max-width:560px;"></p>
                     <div class="stat-row">
-                        <div class="stat"><b>3</b><span>core skill areas</span></div>
-                        <div class="stat"><b>4th</b><span>semester, SE degree</span></div>
-                        <div class="stat"><b>2+</b><span>shipped projects</span></div>
+                        <div class="stat" data-aos="fade-up" data-aos-delay="80"><b>3</b><span>core skill areas</span>
+                        </div>
+                        <div class="stat" data-aos="fade-up" data-aos-delay="160"><b>4th</b><span>semester, SE
+                                degree</span></div>
+                        <div class="stat" data-aos="fade-up" data-aos-delay="240"><b>2+</b><span>shipped projects</span>
+                        </div>
                     </div>
                 </div>
-                <div class="mode-panel" style="--mode:var(--amber);--mode-dim:var(--amber-dim);">
+                <div class="mode-panel" style="--mode:var(--amber);--mode-dim:var(--amber-dim);" data-aos="fade-left">
                     <h3 style="color:var(--amber);">Currently learning</h3>
                     <p class="editable-text" id="learningText"></p>
                     <div class="stack">
@@ -1099,13 +1470,13 @@
     <section class="page" id="page-skills">
         <div class="wrap">
             <div class="eyebrow">skills.json</div>
-            <h2 style="font-size:28px;margin-bottom:30px;">Three modes, one developer</h2>
-            <div class="modes">
+            <h2 style="font-size:28px;margin-bottom:30px;" data-aos="fade-up">Three modes, one developer</h2>
+            <div class="modes" data-aos="fade-up" data-aos-delay="80">
                 <button class="mode-btn active">01 · Full-Stack Developer</button>
                 <button class="mode-btn">02 · Graphic Designer</button>
                 <button class="mode-btn">03 · Software Engineer</button>
             </div>
-            <div class="mode-panel" id="modePanel">
+            <div class="mode-panel" id="modePanel" data-aos="fade-up" data-aos-delay="160">
                 <h3 id="modeTitle">Full-Stack Developer</h3>
                 <p class="editable-text" id="modeText"></p>
                 <div class="stack" id="modeStack"></div>
@@ -1115,17 +1486,18 @@
 
     <section class="page" id="page-projects">
         <div class="wrap">
-            <div class="eyebrow">projects/</div>
-            <h2 style="font-size:28px;margin-bottom:8px;">Things I've shipped</h2>
-            <p style="color:var(--text-lo);font-size:15px;">Solo builds, start to finish.</p>
+            <div class="eyebrow" data-aos="fade-down">projects/</div>
+            <h2 style="font-size:28px;margin-bottom:8px;" data-aos="fade-up">Things I've shipped</h2>
+            <p style="color:var(--text-lo);font-size:15px;" data-aos="fade-up" data-aos-delay="80">Solo builds, start to
+                finish.</p>
             <div class="projects-grid" id="projectsGrid"></div>
         </div>
     </section>
 
     <section class="page" id="page-contact">
         <div class="wrap">
-            <div class="eyebrow">contact.sh</div>
-            <div class="contact-box">
+            <div class="eyebrow" data-aos="fade-down">contact.sh</div>
+            <div class="contact-box" data-aos="fade-up">
                 <div>
                     <h3 style="font-size:22px;margin-bottom:8px;">Let's build something.</h3>
                     <p style="color:var(--text-lo);font-size:14.5px;" id="contactBlurb"></p>
@@ -1134,10 +1506,35 @@
                     <a id="linkEmail" href="mailto:daahir@example.com">email</a>
                     <a id="linkGithub" href="#">github</a>
                     <a id="linkLinkedin" href="#">linkedin</a>
+                    <a id="linkWhatsapp" href="#" target="_blank" rel="noopener">whatsapp</a>
+                    <a id="linkTiktok" href="#" target="_blank" rel="noopener">tiktok</a>
+                    <a id="linkTwitter" href="#" target="_blank" rel="noopener">twitter</a>
+                    <a id="linkFacebook" href="#" target="_blank" rel="noopener">facebook</a>
                 </div>
             </div>
         </div>
-        <footer style="margin-top:60px;">© <span id="year"></span> daahir.dev — designed &amp; built solo.</footer>
+        <footer class="site-footer" data-aos="fade-up">
+            <div class="wrap footer-inner">
+                <div class="footer-term">
+                    <span class="footer-dot"></span>
+                    <span class="footer-dot y"></span>
+                    <span class="footer-dot g"></span>
+                    <span class="footer-term-text">$ echo "built by daahir" <span class="cursor-static">▍</span></span>
+                </div>
+                <div class="footer-brand">&lt;/&gt; Daahir<span>Software Engineering Student</span></div>
+                <div class="footer-links">
+                    <a href="#page-home">home</a>
+                    <a href="#page-about">about</a>
+                    <a href="#page-projects">projects</a>
+                    <a href="#page-contact">contact</a>
+                </div>
+                <div class="footer-badges">
+                    <span class="footer-badge">status: open to work</span>
+                    <span class="footer-badge">stack: full-stack · design · SE</span>
+                </div>
+                <div class="footer-copy">© <span id="year"></span> Daahir — designed &amp; built solo.</div>
+            </div>
+        </footer>
     </section>
 
     <!-- ============ ADMIN (own header + aside, no public nav) ============ -->
@@ -1145,7 +1542,7 @@
         <div class="admin-header">
             <div class="admin-who">
                 <div class="admin-avatar"><img class="js-profile-photo" alt=""></div>
-                <div class="admin-name">Daahir<span>admin panel</span></div>
+                <div class="admin-name">Daahir</div>
             </div>
             <button class="admin-logout" id="logoutBtn">Log out</button>
         </div>
@@ -1218,6 +1615,14 @@
                     <div class="field-box" contenteditable="true" id="edit-contactGithub"></div>
                     <span class="field-label">LinkedIn URL</span>
                     <div class="field-box" contenteditable="true" id="edit-contactLinkedin"></div>
+                    <span class="field-label">WhatsApp URL</span>
+                    <div class="field-box" contenteditable="true" id="edit-contactWhatsapp"></div>
+                    <span class="field-label">TikTok URL</span>
+                    <div class="field-box" contenteditable="true" id="edit-contactTiktok"></div>
+                    <span class="field-label">Twitter / X URL</span>
+                    <div class="field-box" contenteditable="true" id="edit-contactTwitter"></div>
+                    <span class="field-label">Facebook URL</span>
+                    <div class="field-box" contenteditable="true" id="edit-contactFacebook"></div>
                     <div class="save-flag" id="flag-contact"></div>
                 </div>
 
@@ -1229,9 +1634,10 @@
     <div class="modal-overlay" id="loginOverlay">
         <div class="modal">
             <h3>🔒 admin --login</h3>
-            <p>Enter the site password to open the admin panel.</p>
+            <p>Enter your name and the site password to open the admin panel.</p>
+            <input type="text" id="nameInput" placeholder="name" autocomplete="off">
             <input type="password" id="pwInput" placeholder="password" autocomplete="off">
-            <div class="modal-error" id="pwError">Wrong password. Try again.</div>
+            <div class="modal-error" id="pwError">Wrong name or password. Try again.</div>
             <div class="modal-actions">
                 <button class="btn" id="cancelLogin">Cancel</button>
                 <button class="btn primary" id="submitLogin">Unlock</button>
@@ -1247,6 +1653,10 @@
             <input type="text" id="npTitle" placeholder="Project title">
             <input type="text" id="npDesc" placeholder="Short description">
             <input type="text" id="npTags" placeholder="Tags, comma separated">
+            <span class="field-label">Project image</span>
+            <input type="file" id="npImgFile" accept="image/*" style="margin-bottom:10px;">
+            <img id="npImgPreview"
+                style="display:none;width:100%;border-radius:8px;margin-bottom:14px;max-height:140px;object-fit:cover;">
             <div class="modal-actions">
                 <button class="btn" id="cancelAddProj">Cancel</button>
                 <button class="btn primary" id="submitAddProj">Add</button>
@@ -1287,17 +1697,18 @@
                     stack: ["Data Structures", "Algorithms", "OOP", "Software Architecture", "Problem Solving"]
                 }
             ],
-            contact: { blurb: "Open to internships, freelance, and collaborations.", email: "daahir@example.com", github: "https://github.com/", linkedin: "https://linkedin.com/" },
+            contact: { blurb: "Open to internships, freelance, and collaborations.", email: "daahir@example.com", github: "https://github.com/", linkedin: "https://linkedin.com/", whatsapp: "https://wa.me/", tiktok: "https://tiktok.com/", twitter: "https://x.com/", facebook: "https://facebook.com/" },
             projects: [
-                { title: "MyDay Planner", desc: "A single-file productivity web app with a daily planner, task manager, focus timer, and weekly report — built for a real student workflow.", tags: ["Full-Stack", "Vanilla JS", "localStorage"], file: "myday-planner.html" },
-                { title: "FootballHub", desc: "A team management system with sidebar navigation, full team and player CRUD, and localStorage persistence, in a clean light UI.", tags: ["Full-Stack", "Vanilla JS", "CRUD"], file: "footballhub.html" },
-                { title: "This Portfolio", desc: "The site you're looking at right now — a single file, with its own admin dashboard to edit everything without touching code.", tags: ["Full-Stack", "Design", "Admin Panel"], file: "portfolio.html" }
+                { title: "MyDay Planner", desc: "A single-file productivity web app with a daily planner, task manager, focus timer, and weekly report — built for a real student workflow.", tags: ["Full-Stack", "Vanilla JS", "localStorage"], file: "myday-planner.html", img: "" },
+                { title: "FootballHub", desc: "A team management system with sidebar navigation, full team and player CRUD, and localStorage persistence, in a clean light UI.", tags: ["Full-Stack", "Vanilla JS", "CRUD"], file: "footballhub.html", img: "" },
+                { title: "This Portfolio", desc: "The site you're looking at right now — a single file, with its own admin dashboard to edit everything without touching code.", tags: ["Full-Stack", "Design", "Admin Panel"], file: "portfolio.html", img: "" }
             ]
         };
 
         const STORE_KEY = "daahir_portfolio_data_v4";
         const PW_KEY = "daahir_portfolio_pw_v1";
         const DEFAULT_PW = "daahir2026";
+        const DEFAULT_NAME = "daahir";
 
         function loadData() {
             try { const raw = localStorage.getItem(STORE_KEY); if (raw) return JSON.parse(raw); } catch (e) { }
@@ -1322,7 +1733,7 @@
 
         /* ================= Render (public site) ================= */
         function renderStatic() {
-            document.getElementById('heroHeadline').innerHTML = 'Building things end to end, <span class="gradient-text">from pixel to production.</span>';
+            document.getElementById('heroHeadline').textContent = data.hero.headline;
             document.getElementById('heroSub').textContent = data.hero.sub;
             document.getElementById('aboutTitle').textContent = data.about.title;
             document.getElementById('aboutBody').textContent = data.about.body;
@@ -1331,6 +1742,10 @@
             document.getElementById('linkEmail').href = "mailto:" + data.contact.email;
             document.getElementById('linkGithub').href = data.contact.github;
             document.getElementById('linkLinkedin').href = data.contact.linkedin;
+            document.getElementById('linkWhatsapp').href = data.contact.whatsapp;
+            document.getElementById('linkTiktok').href = data.contact.tiktok;
+            document.getElementById('linkTwitter').href = data.contact.twitter;
+            document.getElementById('linkFacebook').href = data.contact.facebook;
             document.getElementById('year').textContent = new Date().getFullYear();
         }
         // keep the custom headline (with gradient span) if the user only edited via admin as plain text
@@ -1360,17 +1775,24 @@
         function renderProjects() {
             const grid = document.getElementById('projectsGrid');
             grid.innerHTML = "";
-            data.projects.forEach((p) => {
+            data.projects.forEach((p, idx) => {
                 const card = document.createElement('div');
                 card.className = 'proj-card';
+                card.setAttribute('data-aos', 'fade-up');
+                card.setAttribute('data-aos-delay', String((idx % 3) * 100));
+                const imgHtml = p.img ? `<img class="proj-image" src="${escapeHtml(p.img)}" alt="${escapeHtml(p.title)}">` : '';
                 card.innerHTML = `
-      <div class="proj-file">${escapeHtml(p.file || (p.title.toLowerCase().replace(/\s+/g, '-') + '.html'))}</div>
-      <h4>${escapeHtml(p.title)}</h4>
-      <p>${escapeHtml(p.desc)}</p>
-      <div class="proj-tags">${p.tags.map(t => `<span>${escapeHtml(t)}</span>`).join('')}</div>
+      ${imgHtml}
+      <div class="proj-card-body">
+        <div class="proj-file">${escapeHtml(p.file || (p.title.toLowerCase().replace(/\s+/g, '-') + '.html'))}</div>
+        <h4>${escapeHtml(p.title)}</h4>
+        <p>${escapeHtml(p.desc)}</p>
+        <div class="proj-tags">${p.tags.map(t => `<span>${escapeHtml(t)}</span>`).join('')}</div>
+      </div>
     `;
                 grid.appendChild(card);
             });
+            if (window.AOS) AOS.refresh();
         }
 
         /* ================= Terminal boot ================= */
@@ -1408,20 +1830,63 @@
             nextLine();
         }
 
+        /* ================= Header brand: letter-by-letter typewriter ================= */
+        function typeBrandName() {
+            const el = document.getElementById('brandName');
+            if (!el) return;
+            const text = "Daahir";
+            el.textContent = "";
+            const cursor = document.createElement('span');
+            cursor.className = 'brand-cursor';
+            el.parentElement.appendChild(cursor);
+            let i = 0;
+            const timer = setInterval(() => {
+                el.textContent += text[i];
+                i++;
+                if (i >= text.length) {
+                    clearInterval(timer);
+                    setTimeout(() => cursor.remove(), 800);
+                }
+            }, 110);
+        }
+
         /* ================= Admin: login / dashboard toggle ================= */
         function toggleModal(id, show) { document.getElementById(id).classList.toggle('show', show); }
 
-        document.getElementById('lockIcon').addEventListener('click', () => {
+        function openLoginModal() {
             toggleModal('loginOverlay', true);
+            document.getElementById('nameInput').value = "";
             document.getElementById('pwInput').value = "";
             document.getElementById('pwError').style.display = 'none';
-            setTimeout(() => document.getElementById('pwInput').focus(), 50);
+            setTimeout(() => document.getElementById('nameInput').focus(), 50);
+        }
+        document.getElementById('lockIcon').addEventListener('click', openLoginModal);
+        document.getElementById('mobileAdminBtn').addEventListener('click', () => {
+            closeMobileMenu();
+            openLoginModal();
         });
         document.getElementById('cancelLogin').addEventListener('click', () => toggleModal('loginOverlay', false));
 
+        /* ================= Mobile hamburger menu ================= */
+        const hamburgerBtn = document.getElementById('hamburgerBtn');
+        const navTabsEl = document.getElementById('navTabs');
+        function closeMobileMenu() {
+            hamburgerBtn.classList.remove('open');
+            navTabsEl.classList.remove('open');
+        }
+        hamburgerBtn.addEventListener('click', () => {
+            hamburgerBtn.classList.toggle('open');
+            navTabsEl.classList.toggle('open');
+        });
+        document.querySelectorAll('#navTabs .nav-tab:not(.nav-tab-admin)').forEach(tab => {
+            tab.addEventListener('click', closeMobileMenu);
+        });
+
         function checkPassword() {
-            const stored = localStorage.getItem(PW_KEY) || DEFAULT_PW;
-            if (document.getElementById('pwInput').value === stored) {
+            const storedPw = localStorage.getItem(PW_KEY) || DEFAULT_PW;
+            const nameVal = document.getElementById('nameInput').value.trim().toLowerCase();
+            const pwVal = document.getElementById('pwInput').value;
+            if (nameVal === DEFAULT_NAME && pwVal === storedPw) {
                 toggleModal('loginOverlay', false);
                 enterAdmin();
             } else {
@@ -1430,9 +1895,11 @@
         }
         document.getElementById('submitLogin').addEventListener('click', checkPassword);
         document.getElementById('pwInput').addEventListener('keydown', e => { if (e.key === 'Enter') checkPassword(); });
+        document.getElementById('nameInput').addEventListener('keydown', e => { if (e.key === 'Enter') checkPassword(); });
 
         function enterAdmin() {
             // Hide the public nav and every public page — only the admin dashboard is visible.
+            closeMobileMenu();
             document.getElementById('publicNav').style.display = 'none';
             document.querySelectorAll('.page').forEach(el => el.classList.add('hidden'));
             document.getElementById('page-admin').classList.add('show');
@@ -1445,6 +1912,7 @@
             document.getElementById('publicNav').style.display = '';
             document.querySelectorAll('.page').forEach(el => el.classList.remove('hidden'));
             window.scrollTo(0, 0);
+            if (window.AOS) AOS.refresh();
         });
 
         /* ================= Admin: sidebar file switching ================= */
@@ -1468,6 +1936,10 @@
             document.getElementById('edit-contactEmail').textContent = data.contact.email;
             document.getElementById('edit-contactGithub').textContent = data.contact.github;
             document.getElementById('edit-contactLinkedin').textContent = data.contact.linkedin;
+            document.getElementById('edit-contactWhatsapp').textContent = data.contact.whatsapp;
+            document.getElementById('edit-contactTiktok').textContent = data.contact.tiktok;
+            document.getElementById('edit-contactTwitter').textContent = data.contact.twitter;
+            document.getElementById('edit-contactFacebook').textContent = data.contact.facebook;
         }
 
         function flash(id) {
@@ -1496,6 +1968,10 @@
         bindAdminField('edit-contactEmail', v => data.contact.email = v, 'flag-contact', true);
         bindAdminField('edit-contactGithub', v => data.contact.github = v, 'flag-contact', true);
         bindAdminField('edit-contactLinkedin', v => data.contact.linkedin = v, 'flag-contact', true);
+        bindAdminField('edit-contactWhatsapp', v => data.contact.whatsapp = v, 'flag-contact', true);
+        bindAdminField('edit-contactTiktok', v => data.contact.tiktok = v, 'flag-contact', true);
+        bindAdminField('edit-contactTwitter', v => data.contact.twitter = v, 'flag-contact', true);
+        bindAdminField('edit-contactFacebook', v => data.contact.facebook = v, 'flag-contact', true);
 
         let adminModeIdx = 0;
         document.querySelectorAll('#adminModeTabs button').forEach(btn => {
@@ -1520,34 +1996,90 @@
             data.projects.forEach((p, idx) => {
                 const row = document.createElement('div');
                 row.className = 'admin-proj-row';
+                const thumbSrc = p.img || "";
                 row.innerHTML = `
-      <div>
-        <div class="t">${escapeHtml(p.title)}</div>
-        <div class="d">${escapeHtml(p.desc)}</div>
+      <div class="admin-proj-top">
+        <img class="admin-proj-thumb" src="${thumbSrc}" style="${thumbSrc ? '' : 'display:none;'}">
+        <div class="admin-proj-fields">
+          <span class="field-label">Title</span>
+          <div class="field-box" contenteditable="true" data-field="title" data-idx="${idx}">${escapeHtml(p.title)}</div>
+          <span class="field-label">Description</span>
+          <div class="field-box" contenteditable="true" data-field="desc" data-idx="${idx}">${escapeHtml(p.desc)}</div>
+          <span class="field-label">Tags (comma separated)</span>
+          <div class="field-box" contenteditable="true" data-field="tags" data-idx="${idx}">${escapeHtml(p.tags.join(', '))}</div>
+        </div>
       </div>
-      <div class="admin-proj-del" data-idx="${idx}">remove</div>
+      <span class="field-label">Replace image</span>
+      <input type="file" accept="image/*" class="admin-proj-imgfile" data-idx="${idx}" style="margin-bottom:12px;">
+      <div class="admin-proj-del" data-idx="${idx}">remove project</div>
     `;
                 list.appendChild(row);
             });
+
             list.querySelectorAll('.admin-proj-del').forEach(btn => {
                 btn.addEventListener('click', e => {
                     data.projects.splice(parseInt(e.currentTarget.dataset.idx), 1);
                     saveData(); renderAdminProjects(); renderProjects();
                 });
             });
+
+            list.querySelectorAll('[data-field]').forEach(el => {
+                el.addEventListener('blur', () => {
+                    const idx = parseInt(el.dataset.idx);
+                    const field = el.dataset.field;
+                    const val = el.textContent.trim();
+                    if (field === 'tags') {
+                        data.projects[idx].tags = val.split(',').map(t => t.trim()).filter(Boolean);
+                    } else {
+                        data.projects[idx][field] = val;
+                    }
+                    saveData(); renderProjects();
+                });
+            });
+
+            list.querySelectorAll('.admin-proj-imgfile').forEach(input => {
+                input.addEventListener('change', (e) => {
+                    const idx = parseInt(e.target.dataset.idx);
+                    const file = e.target.files[0];
+                    if (!file) return;
+                    const reader = new FileReader();
+                    reader.onload = () => {
+                        data.projects[idx].img = reader.result;
+                        saveData(); renderAdminProjects(); renderProjects();
+                    };
+                    reader.readAsDataURL(file);
+                });
+            });
         }
 
         document.getElementById('openAddProj').addEventListener('click', () => toggleModal('addProjOverlay', true));
         document.getElementById('cancelAddProj').addEventListener('click', () => toggleModal('addProjOverlay', false));
+
+        let npImgData = "";
+        document.getElementById('npImgFile').addEventListener('change', (e) => {
+            const file = e.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = () => {
+                npImgData = reader.result;
+                const preview = document.getElementById('npImgPreview');
+                preview.src = npImgData;
+                preview.style.display = 'block';
+            };
+            reader.readAsDataURL(file);
+        });
+
         document.getElementById('submitAddProj').addEventListener('click', () => {
             const title = document.getElementById('npTitle').value.trim();
             const desc = document.getElementById('npDesc').value.trim();
             const tags = document.getElementById('npTags').value.split(',').map(t => t.trim()).filter(Boolean);
             if (!title) return;
-            data.projects.push({ title, desc: desc || "No description yet.", tags: tags.length ? tags : ["Project"], file: title.toLowerCase().replace(/\s+/g, '-') + '.html' });
+            data.projects.push({ title, desc: desc || "No description yet.", tags: tags.length ? tags : ["Project"], file: title.toLowerCase().replace(/\s+/g, '-') + '.html', img: npImgData });
             saveData(); renderProjects(); renderAdminProjects();
             toggleModal('addProjOverlay', false);
             document.getElementById('npTitle').value = ""; document.getElementById('npDesc').value = ""; document.getElementById('npTags').value = "";
+            document.getElementById('npImgFile').value = ""; document.getElementById('npImgPreview').style.display = 'none';
+            npImgData = "";
         });
 
         /* ================= Init ================= */
@@ -1556,9 +2088,14 @@
         renderMode(0);
         renderProjects();
         typeTerminal();
-
-
+        typeBrandName();
+    </script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.1/aos.js"></script>
+    <script>
+        if (window.AOS) {
+            AOS.init({ duration: 700, easing: 'ease-out-cubic', once: true, offset: 60 });
+        }
     </script>
 </body>
 
-</html
+</html>
