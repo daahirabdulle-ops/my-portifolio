@@ -216,6 +216,8 @@ function openLoginModal() {
     toggleModal('loginOverlay', true);
     document.getElementById('nameInput').value = "";
     document.getElementById('pwInput').value = "";
+    document.getElementById('pwInput').type = "password";
+    document.getElementById('pwToggle').textContent = "👁";
     document.getElementById('pwError').style.display = 'none';
     setTimeout(() => document.getElementById('nameInput').focus(), 50);
 }
@@ -225,6 +227,13 @@ document.getElementById('mobileAdminBtn').addEventListener('click', () => {
     openLoginModal();
 });
 document.getElementById('cancelLogin').addEventListener('click', () => toggleModal('loginOverlay', false));
+document.getElementById('pwToggle').addEventListener('click', () => {
+    const pw = document.getElementById('pwInput');
+    const btn = document.getElementById('pwToggle');
+    const isHidden = pw.type === 'password';
+    pw.type = isHidden ? 'text' : 'password';
+    btn.textContent = isHidden ? '🙈' : '👁';
+});
 
 /* ================= Mobile hamburger menu ================= */
 const hamburgerBtn = document.getElementById('hamburgerBtn');
@@ -517,3 +526,24 @@ renderProjects();
 typeTerminal();
 typeBrandName();
 typeHeadline();
+
+/* ================= Theme toggle (dark / light) — defaults to light ================= */
+const THEME_KEY = "daahir_portfolio_theme";
+function applyTheme(theme) {
+    document.documentElement.classList.toggle('dark', theme === 'dark');
+    const btn = document.getElementById('themeToggle');
+    if (btn) btn.textContent = theme === 'dark' ? '☀️' : '🌙';
+}
+const savedTheme = localStorage.getItem(THEME_KEY) || 'light';
+applyTheme(savedTheme);
+
+const themeToggleBtn = document.getElementById('themeToggle');
+if (themeToggleBtn) {
+    themeToggleBtn.addEventListener('click', () => {
+        const isDark = document.documentElement.classList.contains('dark');
+        const next = isDark ? 'light' : 'dark';
+        applyTheme(next);
+        localStorage.setItem(THEME_KEY, next);
+        if (window.AOS) AOS.refresh();
+    });
+}

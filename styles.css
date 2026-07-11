@@ -15,6 +15,32 @@
     --mode-dim: var(--blue-dim);
     --ink: #0d1220;
     --grad: linear-gradient(135deg, var(--blue), var(--violet) 65%, #c15fe0);
+    --body-dot: rgba(15, 23, 42, 0.05);
+    --body-grad-1: #f8f9fd;
+    --body-grad-2: #eef1fb;
+    --body-grad-3: #f6f8fc;
+    --nav-bg: rgba(248, 249, 253, 0.88);
+}
+
+html.dark {
+    --bg: #0b0f18;
+    --surface: #121a29;
+    --surface-2: #182234;
+    --line: rgba(255, 255, 255, 0.09);
+    --text-hi: #eef1f8;
+    --text-lo: #8b96ab;
+    --blue: #5b8cff;
+    --blue-dim: rgba(91, 140, 255, 0.16);
+    --violet: #c77dff;
+    --violet-dim: rgba(199, 125, 255, 0.16);
+    --amber: #ffb454;
+    --amber-dim: rgba(255, 180, 84, 0.16);
+    --ink: #05070c;
+    --body-dot: rgba(255, 255, 255, 0.05);
+    --body-grad-1: #0b0f18;
+    --body-grad-2: #0e1420;
+    --body-grad-3: #0b0f18;
+    --nav-bg: rgba(5, 5, 8, 0.9);
 }
 
 * {
@@ -28,16 +54,17 @@ html {
 }
 
 body {
-    background-color: #f6f8fc;
+    background-color: var(--body-grad-1);
     background-image:
-        radial-gradient(circle, rgba(15, 23, 42, 0.05) 1px, transparent 1px),
-        linear-gradient(180deg, #f8f9fd 0%, #eef1fb 55%, #f6f8fc 100%);
+        radial-gradient(circle, var(--body-dot) 1px, transparent 1px),
+        linear-gradient(180deg, var(--body-grad-1) 0%, var(--body-grad-2) 55%, var(--body-grad-3) 100%);
     background-size: 24px 24px, 100% 100%;
     background-attachment: fixed;
     color: var(--text-hi);
     font-family: 'Poppins', sans-serif;
     line-height: 1.6;
     min-height: 100vh;
+    transition: background-color .35s ease, color .35s ease;
 }
 
 h1,
@@ -111,9 +138,10 @@ nav {
     left: 0;
     right: 0;
     z-index: 50;
-    background: rgba(248, 249, 253, 0.88);
+    background: var(--nav-bg);
     backdrop-filter: blur(10px);
     border-bottom: 1px solid var(--line);
+    transition: background .3s ease;
 }
 
 .nav-inner {
@@ -133,10 +161,27 @@ nav {
     color: var(--text-lo);
     margin-right: 24px;
     white-space: nowrap;
+    transition: background .3s ease, padding .3s ease;
+}
+
+.nav-brand-bracket {
+    color: var(--mode);
 }
 
 .nav-brand b {
     color: var(--text-hi);
+    transition: color .3s ease;
+}
+
+html.dark .nav-brand {
+    background: #fff;
+    padding: 6px 12px;
+    border-radius: 8px;
+}
+
+html.dark .nav-brand-bracket,
+html.dark .nav-brand b {
+    color: #000;
 }
 
 .brand-cursor {
@@ -184,8 +229,29 @@ nav {
     display: none;
 }
 
-.nav-lock {
+.theme-toggle {
     margin-left: auto;
+    width: 36px;
+    height: 36px;
+    border: none;
+    background: none;
+    color: var(--text-lo);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 17px;
+    transition: color .15s, transform .3s ease;
+    flex-shrink: 0;
+}
+
+.theme-toggle:hover {
+    color: var(--mode);
+    transform: rotate(15deg);
+}
+
+.nav-lock {
+    margin-left: 10px;
     font-family: 'JetBrains Mono', monospace;
     font-size: 12px;
     padding: 7px 14px;
@@ -205,7 +271,7 @@ nav {
 
 .hamburger {
     display: none;
-    margin-left: auto;
+    margin-left: 10px;
     background: none;
     border: none;
     cursor: pointer;
@@ -672,12 +738,11 @@ nav {
 
 .proj-card-body {
     padding: 22px 26px 26px;
-    transition: transform .4s cubic-bezier(.2, .8, .2, 1), background-color .4s ease;
+    transition: transform .4s cubic-bezier(.2, .8, .2, 1);
 }
 
 .proj-card:hover .proj-card-body {
     transform: translateY(-4px);
-    background-color: var(--mode-dim);
 }
 
 .proj-file {
@@ -951,6 +1016,38 @@ nav {
 .modal input:focus {
     outline: none;
     border-color: var(--blue);
+}
+
+.password-field {
+    position: relative;
+}
+
+.password-field input {
+    padding-right: 42px;
+    margin-bottom: 0;
+}
+
+.password-field {
+    margin-bottom: 14px;
+}
+
+.password-toggle {
+    position: absolute;
+    right: 6px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 15px;
+    color: var(--text-lo);
+    padding: 6px;
+    line-height: 1;
+    transition: color .15s;
+}
+
+.password-toggle:hover {
+    color: var(--mode);
 }
 
 .modal-actions {
@@ -1332,6 +1429,13 @@ nav {
     border: 1px solid var(--line);
     border-radius: 10px;
     padding: 16px;
+    transition: border-color .3s ease, background-color .3s ease, transform .3s ease;
+}
+
+.admin-proj-row:hover {
+    border-color: var(--mode);
+    background-color: var(--mode-dim);
+    transform: translateY(-3px);
 }
 
 .admin-proj-row .t {

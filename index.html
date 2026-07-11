@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Daahir Software Engineering Student</title>
+    <title>Daahir Software Engineering </title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link
         href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap"
@@ -18,7 +18,7 @@
 
     <nav id="publicNav">
         <div class="nav-inner">
-            <div class="nav-brand"><span style="color:var(--mode);">&lt;/&gt;</span> <b id="brandName"></b></div>
+            <div class="nav-brand"><span class="nav-brand-bracket">&lt;/&gt;</span> <b id="brandName"></b></div>
             <div class="nav-tabs" id="navTabs">
                 <a class="nav-tab" href="#page-home">Home</a>
                 <a class="nav-tab" href="#page-about">About</a>
@@ -27,6 +27,7 @@
                 <a class="nav-tab" href="#page-contact">Contact</a>
                 <button class="nav-tab nav-tab-admin" id="mobileAdminBtn">Admin</button>
             </div>
+            <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">🌙</button>
             <button class="nav-lock" id="lockIcon">Admin</button>
             <button class="hamburger" id="hamburgerBtn" aria-label="Menu">
                 <span></span><span></span><span></span>
@@ -37,9 +38,11 @@
     <section class="page" id="page-home">
         <div class="wrap home-grid">
             <div class="home-text">
-                <div class="eyebrow" data-aos="fade-down">My portfolio</div>
-                <h1 id="heroHeadline" data-aos="fade-up" data-aos-delay="80">Building things end to end, <span
-                        class="gradient-text">from pixel to production.</span></h1>
+                <div class="eyebrow" data-aos="fade-down">portfolio.daahir</div>
+                <h1 id="heroHeadline" data-aos="fade-up" data-aos-delay="80"> I'm a Software Engineering student and
+                    Full Stack Developer passionate about building modern, user-friendly digital experiences. From
+                    designing clean interfaces to developing scalable backend systems, <span class="gradient-text">I
+                        enjoy turning ideas into real world solutions with clean code and creative design.</span></h1>
                 <p id="heroSub" data-aos="fade-up" data-aos-delay="160">Software engineering student, semester 4. I
                     design the interface, build the backend, and ship the whole thing myself.</p>
                 <div class="home-cta" data-aos="fade-up" data-aos-delay="240">
@@ -51,7 +54,7 @@
                         <div class="dot r"></div>
                         <div class="dot y"></div>
                         <div class="dot g"></div>
-                        <div class="term-title">daahir@portfolio </div>
+                        <div class="term-title">daahir@portfolio</div>
                     </div>
                     <div class="term-body" id="termBody"></div>
                 </div>
@@ -59,7 +62,7 @@
             <div class="home-photo-ring">
                 <div class="home-photo-wrap">
                     <img class="js-profile-photo" alt="Daahir">
-                    <div class="home-tag">Eng Daahir · software engineering</div>
+                    <div class="home-tag">Eng Daahir software engineering</div>
                 </div>
             </div>
         </div>
@@ -110,7 +113,7 @@
 
     <section class="page" id="page-projects">
         <div class="wrap">
-            <div class="eyebrow" data-aos="fade-down">projects/</div>
+            <div class="eyebrow" data-aos="fade-down">Projects</div>
             <h2 style="font-size:28px;margin-bottom:8px;" data-aos="fade-up">Things I've shipped</h2>
             <p style="color:var(--text-lo);font-size:15px;" data-aos="fade-up" data-aos-delay="80">Solo builds, start to
                 finish.</p>
@@ -143,9 +146,9 @@
                     <span class="footer-dot"></span>
                     <span class="footer-dot y"></span>
                     <span class="footer-dot g"></span>
-                    <span class="footer-term-text">$ echo "built by daahir" <span class="cursor-static">▍</span></span>
+                    <span class="footer-term-text">$ echo "built by Eng daahir" <span class="cursor-static">▍</span></span>
                 </div>
-                <div class="footer-brand">&lt;/&gt; Eng Daahir<span>Software Engineering Student</span></div>
+                <div class="footer-brand">&lt;/&gt;Eng Daahir<span>Software Engineering </span></div>
                 <div class="footer-links">
                     <a href="#page-home">Home</a>
                     <a href="#page-about">About</a>
@@ -153,10 +156,10 @@
                     <a href="#page-contact">Contact</a>
                 </div>
                 <div class="footer-badges">
-                    <span class="footer-badge">status: open to work</span>
-                    <span class="footer-badge">stack: full-stack · design · SE</span>
+                    <span class="footer-badge">Status: open to work</span>
+                    <span class="footer-badge">Stack: full-stack · design · SE</span>
                 </div>
-                <div class="footer-copy">© <span id="year"></span>Eng  Daahir — designed &amp; built solo.</div>
+                <div class="footer-copy">© <span id="year"></span>Eng Daahir designed &amp; built solo.</div>
             </div>
         </footer>
     </section>
@@ -180,7 +183,7 @@
                 </div>
                 <div class="admin-file" data-file="projects"><span>📁</span><span class="label-text">Projects</span>
                 </div>
-                <div class="admin-file" data-file="contact"><span>✉️</span><span class="label-text">Contact</span>
+                <div class="admin-file" data-file="contact"><span>✉️</span><span class="label-text">Contact.sh</span>
                 </div>
             </div>
             <div class="admin-main">
@@ -252,10 +255,13 @@
     <!-- Login modal -->
     <div class="modal-overlay" id="loginOverlay">
         <div class="modal">
-            <h3>🔒 admin --login</h3>
+            <h3>🔒 admin login</h3>
             <p>Enter your name and the site password to open the admin panel.</p>
             <input type="text" id="nameInput" placeholder="name" autocomplete="off">
-            <input type="password" id="pwInput" placeholder="password" autocomplete="off">
+            <div class="password-field">
+                <input type="password" id="pwInput" placeholder="password" autocomplete="off">
+                <button type="button" class="password-toggle" id="pwToggle" aria-label="Show password">👁</button>
+            </div>
             <div class="modal-error" id="pwError">Wrong name or password. Try again.</div>
             <div class="modal-actions">
                 <button class="btn" id="cancelLogin">Cancel</button>
