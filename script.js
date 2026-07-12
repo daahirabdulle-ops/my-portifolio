@@ -1,42 +1,42 @@
 /* ================= Data ================= */
 const DEFAULTS = {
     hero: {
-        headline: "Building things end to end, from pixel to production.",
-        sub: "Software engineering student, semester 4. I design the interface, build the backend, and ship the whole thing myself."
+        headline: "Crafting modern web experiences, from concept to production.",
+        sub: "I'm a Software Engineering student and Full Stack Developer passionate about building modern, user-friendly digital experiences. From designing clean interfaces to developing scalable backend systems, I enjoy turning ideas into real world solutions with clean code and creative design."
     },
     about: {
         title: "Currently in semester 4 of my Software Engineering degree.",
-        body: "I move across the whole stack: I design the screens, build the frontend and backend that power them, and apply real software engineering fundamentals — data structures, clean architecture, and version control — to keep it maintainable. I like projects I can build solo, end to end, and actually ship.",
-        learning: "Data structures & algorithms, database design, and software architecture — the semester 4 core."
+        body: "I move across the whole stack. I design the screens, build the frontend and backend behind them, and lean on actual software engineering fundamentals (data structures, clean architecture, version control) to keep things maintainable. I'd rather build something solo and ship it than just talk about building it.",
+        learning: "Data structures and algorithms, database design, and software architecture: the core of semester 4 right now."
     },
     modes: [
         {
             label: "01 · Full-Stack Developer", title: "Full-Stack Developer", color: "blue",
-            text: "I build complete web apps solo — frontend, backend logic, and data persistence — without needing a team to ship something usable.",
+            text: "I build complete web apps solo: frontend, backend logic, data persistence, all of it, without needing a team to ship something usable.",
             stack: ["HTML/CSS/JS", "Backend logic", "Databases", "Git", "REST APIs"]
         },
         {
             label: "02 · Graphic Designer", title: "Graphic Designer", color: "violet",
-            text: "Before I write a line of code, I think in layout, type, and color — every interface I build starts as a design decision, not a default.",
+            text: "Before I write a line of code, I think in layout, type, and color. Every interface I build starts as a design decision, not whatever the framework hands me by default.",
             stack: ["Layout & Type", "Color Systems", "Branding", "UI Design", "Figma"]
         },
         {
             label: "03 · Software Engineer", title: "Software Engineer", color: "amber",
-            text: "Semester 4 has sharpened how I think about structure — data structures, algorithms, and building software that stays maintainable as it grows.",
+            text: "Semester 4 has sharpened how I think about structure: data structures, algorithms, and writing software that still makes sense once it grows past a few hundred lines.",
             stack: ["Data Structures", "Algorithms", "OOP", "Software Architecture", "Problem Solving"]
         }
     ],
-    contact: { blurb: "Open to internships, freelance, and collaborations.", email: "daahir@example.com", github: "https://github.com/", linkedin: "https://linkedin.com/", whatsapp: "https://wa.me/", tiktok: "https://tiktok.com/", twitter: "https://x.com/", facebook: "https://facebook.com/" },
+    contact: { blurb: "Open to internships, freelance work, and collaborations.", email: "daahir@example.com", github: "https://github.com/", linkedin: "https://linkedin.com/", whatsapp: "https://wa.me/", tiktok: "https://tiktok.com/", twitter: "https://x.com/", facebook: "https://facebook.com/" },
     projects: [
-        { title: "MyDay Planner", desc: "A single-file productivity web app with a daily planner, task manager, focus timer, and weekly report — built for a real student workflow.", tags: ["Full-Stack", "Vanilla JS", "localStorage"], file: "myday-planner.html", img: "" },
-        { title: "FootballHub", desc: "A team management system with sidebar navigation, full team and player CRUD, and localStorage persistence, in a clean light UI.", tags: ["Full-Stack", "Vanilla JS", "CRUD"], file: "footballhub.html", img: "" },
-        { title: "This Portfolio", desc: "The site you're looking at right now — a single file, with its own admin dashboard to edit everything without touching code.", tags: ["Full-Stack", "Design", "Admin Panel"], file: "portfolio.html", img: "" }
+        { title: "MyDay Planner", desc: "A single-file productivity web app with a daily planner, task manager, focus timer, and weekly report. Built it around my own routine as a student.", tags: ["Full-Stack", "Vanilla JS", "localStorage"], file: "myday-planner.html", img: "" },
+        { title: "FootballHub", desc: "A team management system with sidebar navigation, full team and player CRUD, and localStorage persistence, in a clean, light UI.", tags: ["Full-Stack", "Vanilla JS", "CRUD"], file: "footballhub.html", img: "" },
+        { title: "This Portfolio", desc: "The site you're looking at right now. One file, with its own admin dashboard so I can edit everything without touching code.", tags: ["Full-Stack", "Design", "Admin Panel"], file: "portfolio.html", img: "" }
     ]
 };
 
 const STORE_KEY = "daahir_portfolio_data_v4";
 const PW_KEY = "daahir_portfolio_pw_v1";
-const DEFAULT_PW = "daahir2026";
+const DEFAULT_PW = "daahir8018";
 const DEFAULT_NAME = "daahir";
 
 function loadData() {
